@@ -1,13 +1,13 @@
 import { ACTIONS } from "./actions";
 
-export const todoReducer = (state, action) => {
+export const movieReducer = (state, action) => {
     console.log(action);
 
     switch (action.type) {
         case (ACTIONS.INIT):
-            return action.todos ?? []
+            return action.movies ?? []
         case (ACTIONS.CREATE):
-            return [action.todo, ...state]
+            return [action.movie, ...state]
         case (ACTIONS.TOGGLE):
             return state.map((t) =>
               t.id === action.id ? { ...t,isDone:!t.isDone } : t)

@@ -1,6 +1,6 @@
 import Header from "./components/Header"
-import TodoEditor from "./components/TodoEditor"
-import TodoList from "./components/TodoList"
+import TodoEditor from "./components/MovieEditor"
+import TodoList from "./components/MovieList"
 import './App.css'
 
 

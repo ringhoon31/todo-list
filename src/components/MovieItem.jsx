@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import './TodoItem.css'
-import { useTodoStore } from '../context/todo/TodoContext'
+import './MovieItem.css'
+import { useMovieStore } from '../context/movie/movieContext'
 
 const toInputDate = (time) => {
   const d = new Date(time)
@@ -11,20 +11,20 @@ const toInputDate = (time) => {
 }
 
 
-const TodoItem = ({ id, isDone, content, date }) => {
-  const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
+const MovieItem = ({ id, isDone, content, date }) => {
+  const { updateMovie, deleteMovie, toggleMovie } = useMovieStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
 
-  const onChangeCheck = () => toggleTodo(id)
+  const onChangeCheck = () => toggleMovie(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
       if (!editContent.trim()) return
 
-      updateTodo(id, {
+      updateMovie(id, {
         content: editContent,
         date: new Date(editDate).getTime()
       })
@@ -33,11 +33,11 @@ const TodoItem = ({ id, isDone, content, date }) => {
   }
 
   const onClickDeleteButton = () => {
-    deleteTodo(id)
+    deleteMovie(id)
   }
 
   return (
-    <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
+    <div className={`MovieItem ${isDone ? " isDone" : ""}`}>
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
@@ -76,4 +76,4 @@ const TodoItem = ({ id, isDone, content, date }) => {
   )
 }
 
-export default TodoItem
+export default MovieItem

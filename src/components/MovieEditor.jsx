@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import './TodoEditor.css'
-import { useTodoStore } from '../context/todo/TodoContext'
-const TodoEditor = () => {
+import './MovieEditor.css'
+import { useMovieStore } from '../context/movie/MovieContext'
+const MovieEditor = () => {
 
-  const {createTodo}=useTodoStore()
+  const {createMovie}=useMovieStore()
   const [content, setContent]=useState('')
   const inputRef = useRef(null)
 
@@ -13,7 +13,7 @@ const TodoEditor = () => {
 
   const onSubmit=()=>{
   
-    createTodo(content)
+    createMovie(content)
     setContent('')
     inputRef.current?.focus()
 
@@ -35,10 +35,10 @@ const TodoEditor = () => {
         value={content}
         onKeyDown={onKeyDown}
         onChange={(e)=>setContent(e.target.value)}
-        placeholder='새로운 Todo...'/>
+        placeholder='새로운 Movie...'/>
         <button onClick={onSubmit}>추가</button>
     </div>
   )
 }
 
-export default TodoEditor
+export default MovieEditor

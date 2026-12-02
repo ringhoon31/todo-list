@@ -1,29 +1,29 @@
 import { ACTIONS } from './actions'
 
-export const createTodoActions = (dispatch, idRef) => {
+export const createMovieActions = (dispatch, idRef) => {
     return {
-        createTodo: (content) => {
+        createMovie: (content) => {
             const text = (content ?? "").trim()
 
             if (!text) return;
-            const todo = {
+            const movie = {
                 id: idRef.current++,
                 isDone: false,
                 content: text,
                 date: new Date().getTime()
 
             }
-            dispatch({type:ACTIONS.CREATE,todo})
+            dispatch({type:ACTIONS.CREATE,movie})
         },
-        toggleTodo:(id)=>dispatch({type:ACTIONS.TOGGLE,id}),
-        updateTodo:(targetId,updates)=>{
+        toggleMovie:(id)=>dispatch({type:ACTIONS.TOGGLE,id}),
+        updateMovie:(targetId,updates)=>{
             dispatch({
                 type:ACTIONS.UPDATE,
                 targetId,
                 updates
             })
         },
-        deleteTodo:(id)=>dispatch({type:ACTIONS.DELETE,id})
+        deleteMovie:(id)=>dispatch({type:ACTIONS.DELETE,id})
     }
 
 }
