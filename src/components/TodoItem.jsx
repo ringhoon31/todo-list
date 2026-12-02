@@ -11,14 +11,14 @@ const toInputDate = (time) => {
 }
 
 
-const TodoItem = ({ id, isDone, content, date, onUpdate, onDelete }) => {
-  const { updateTodo, deleteTodo } = useTodoStore()
+const TodoItem = ({ id, isDone, content, date }) => {
+  const {updateTodo,deleteTodo,toggleTodo}=useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
 
-  const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
+  const onChangeCheck = () => toggleTodo(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
@@ -32,12 +32,12 @@ const TodoItem = ({ id, isDone, content, date, onUpdate, onDelete }) => {
     setIsEdit(!isEdit)
   }
 
-  const onClickDeleteButton = () => {
+  const onClickDeleteButton =()=>{
     deleteTodo(id)
   }
 
   return (
-    <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
+    <div className={`TodoItem ${isDone ? " isDone":""}`}>
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
@@ -45,7 +45,7 @@ const TodoItem = ({ id, isDone, content, date, onUpdate, onDelete }) => {
           <input
             type="text"
             className='content'
-            onChange={(e) => setEditContent(e.target.value)}
+            onChange={(e)=>setEditContent(e.target.value)}
             value={editContent} />
           <input
             type="date"
