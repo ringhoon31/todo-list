@@ -7,12 +7,12 @@ const toInputDate = (time) => {
   const mm = String(d.getMonth() + 1).padStart(2, '0')
   const dd = String(d.getDate()).padStart(2, '0')
 
-  return `${d.getFullYear()}-${mm}-${dd} `
+  return `${d.getFullYear()}-${mm}-${dd}`
 }
 
 
 const TodoItem = ({ id, isDone, content, date }) => {
-  const {updateTodo,deleteTodo,toggleTodo}=useTodoStore()
+  const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
@@ -32,12 +32,12 @@ const TodoItem = ({ id, isDone, content, date }) => {
     setIsEdit(!isEdit)
   }
 
-  const onClickDeleteButton =()=>{
+  const onClickDeleteButton = () => {
     deleteTodo(id)
   }
 
   return (
-    <div className={`TodoItem ${isDone ? " isDone":""}`}>
+    <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
@@ -45,7 +45,7 @@ const TodoItem = ({ id, isDone, content, date }) => {
           <input
             type="text"
             className='content'
-            onChange={(e)=>setEditContent(e.target.value)}
+            onChange={(e) => setEditContent(e.target.value)}
             value={editContent} />
           <input
             type="date"
