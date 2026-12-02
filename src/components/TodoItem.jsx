@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import './TodoItem.css'
+import { useTodoStore } from '../context/todo/TodoContext'
 
 const toInputDate = (time) => {
   const d = new Date(time)
@@ -10,7 +11,8 @@ const toInputDate = (time) => {
 }
 
 
-const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
+const TodoItem = ({ id, isDone, content, date, onUpdate, onDelete }) => {
+  const { updateTodo, deleteTodo } = useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
@@ -22,7 +24,7 @@ const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
     if (isEdit) {
       if (!editContent.trim()) return
 
-      onUpdate(id, {
+      updateTodo(id, {
         content: editContent,
         date: new Date(editDate).getTime()
       })
@@ -30,12 +32,12 @@ const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
     setIsEdit(!isEdit)
   }
 
-  const onClickDeleteButton =()=>{
-    onDelete(id)
+  const onClickDeleteButton = () => {
+    deleteTodo(id)
   }
 
   return (
-    <div className={`TodoItem ${isDone ? " isDone":""}`}>
+    <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
@@ -43,7 +45,7 @@ const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
           <input
             type="text"
             className='content'
-            onChange={(e)=>setEditContent(e.target.value)}
+            onChange={(e) => setEditContent(e.target.value)}
             value={editContent} />
           <input
             type="date"
