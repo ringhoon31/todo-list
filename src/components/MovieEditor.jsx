@@ -1,38 +1,42 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './MovieEditor.css'
-const MovieEditor = ({onCreate}) => {
-  const [content, setContent]=useState('')
-  const inputRef = useRef()
+import { useMovieStore } from '../context/movie/MovieContext'
+const MovieEditor = () => {
 
-  const onChangeContent=(e)=>{
-    setContent(e.target.value)
+  const { createMovie } = useMovieStore()
+  const [content, setContent] = useState('')
+  const inputRef = useRef(null)
+
+  useEffect(() => {
+    inputRef.current?.focus()
+  }, [])
+
+  const onSubmit = () => {
+
+    createMovie(content)
+    setContent('')
+    inputRef.current?.focus()
+
   }
 
-  const onKeyDown=(e)=>{
-    if(e.keyCode==13){
+  const onKeyDown = (e) => {
+    if (e.keyCode == 13) {
       onSubmit()
     }
 
   }
 
-  const onSubmit=()=>{
-    if(content===''){
-      inputRef.current.focus()
-      return
-    }
-    onCreate(content)
-    setContent('')
-  }
+
   return (
     <div className='Editor'>
-        <input 
-        type="text" 
+      <input
+        type="text"
         ref={inputRef}
         value={content}
         onKeyDown={onKeyDown}
-        onChange={onChangeContent}
-        placeholder='보고싶은 영화를 입력해 보세요.'/>
-        <button onClick={onSubmit}>추가</button>
+        onChange={(e) => setContent(e.target.value)}
+        placeholder='보고싶은 영화를 입력해 보세요.' />
+      <button onClick={onSubmit}>추가</button>
     </div>
   )
 }

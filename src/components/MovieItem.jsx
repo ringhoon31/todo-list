@@ -1,28 +1,30 @@
 import React, { useState } from 'react'
 import './MovieItem.css'
+import { useMovieStore } from '../context/movie/MovieContext'
 
 const toInputDate = (time) => {
   const d = new Date(time)
   const mm = String(d.getMonth() + 1).padStart(2, '0')
   const dd = String(d.getDate()).padStart(2, '0')
 
-  return `${d.getFullYear()}-${mm}-${dd} `
+  return `${d.getFullYear()}-${mm}-${dd}`
 }
 
 
-const MovieItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
+const MovieItem = ({ id, isDone, content, date }) => {
+  const { updateMovie, deleteMovie, toggleMovie } = useMovieStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
 
-  const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
+  const onChangeCheck = () => toggleMovie(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
       if (!editContent.trim()) return
 
-      onUpdate(id, {
+      updateMovie(id, {
         content: editContent,
         date: new Date(editDate).getTime()
       })
@@ -30,12 +32,12 @@ const MovieItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
     setIsEdit(!isEdit)
   }
 
-  const onClickDeleteButton =()=>{
-    onDelete(id)
+  const onClickDeleteButton = () => {
+    deleteMovie(id)
   }
 
   return (
-    <div className={`MovieItem ${isDone ? " isDone":""}`}>
+    <div className={`MovieItem ${isDone ? " isDone" : ""}`}>
       <input type="checkbox" checked={isDone} onChange={onChangeCheck} />
 
       {isEdit ? (
@@ -43,7 +45,7 @@ const MovieItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
           <input
             type="text"
             className='content'
-            onChange={(e)=>setEditContent(e.target.value)}
+            onChange={(e) => setEditContent(e.target.value)}
             value={editContent} />
           <input
             type="date"

@@ -1,3 +1,4 @@
+
 .MovieList {
     display: flex;
     flex-direction: column;
@@ -14,20 +15,20 @@
 .MovieList>input:focus {
     outline: none;
     border-bottom: 1px solid rgb(37, 147, 255);
-
 }
 
-.Movies-wrapper{
+.Movies-wrapper {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.MovieList h4{
+.MovieList h4 {
     margin-top: -20px;
-   color: #94A3B8;
+    color: #94A3B8;
 }
-.MovieList h2, 
-.MovieList h4{
+
+.MovieList h2,
+.MovieList h4 {
     text-align: center;
 }
