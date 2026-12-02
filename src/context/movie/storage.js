@@ -1,7 +1,7 @@
 const LS_KEY = "movie-context-v1"
 
 
-export const loadmovies = () => {
+export const loadMovies = () => {
     try {
         const saved = JSON.parse(localStorage.getItem(LS_KEY) || "null")
         return Array.isArray(saved)? saved:null

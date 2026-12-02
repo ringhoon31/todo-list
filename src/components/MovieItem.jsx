@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import './MovieItem.css'
-import { useMovieStore } from '../context/movie/movieContext'
+import { useMovieStore } from '../context/movie/MovieContext'
 
 const toInputDate = (time) => {
   const d = new Date(time)
