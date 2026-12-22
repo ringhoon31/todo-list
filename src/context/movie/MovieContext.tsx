@@ -1,6 +1,5 @@
 import { createContext, useContext, useEffect, useReducer, useRef, type ReactNode } from 'react'
 import type { Movie } from '../../type'
-import { ACTIONS } from './actions'
 import { mockData } from './mockData'
 import { movieReducer } from './reducer'
 import { loadMovies, saveMovies } from './storage'
